@@ -10,6 +10,15 @@
 - Your controller must include a hysteresis/thresholding element ensuring that visual feedback results in smooth movement/tracking of the object.
 - Upon pressing the "circle" button on the PS3 controller the should begin tracking your object. Tracking should stop when the "X" button is pressed.
 
+## Our approach
+- PS3 Eye Camera is used to publish a colour image. Launch Camera node from Jackal.
+- track.py runs from PC using rosrun. track.py separates desired colour object out of the image. Try to select any colour that stands out from background or unique in the room.
+- We selected Pink colour circle shape printed on paper. Image recognizes properly with good lighting on the paper. If lights are on ceiling, it is preferred to elevate paper printed surface a little towards ceiling which makes light fall on paper.
+- As object we move the object, x position and depth values are calculated as errors from initial position and jackal moves accordingly to adjust the object to centre of reference frame.
+- Launch file [usb-cam](https://github.com/suryakiran-kanna/sturdy-octo-tribble/blob/master/lab_six_ws/src/obj_track/launch/usb_cam-test.launch) - Launch in Jackal to launch camera sensors. Doesn't make image processing or jackal move.
+- Launch file [track](https://github.com/suryakiran-kanna/sturdy-octo-tribble/blob/master/lab_six_ws/src/obj_track/launch/track.launch) - Follows pink color ball
+
+
 ## Development steps
 
 Connect to jackal-3 through ssh and launch usb cam node
@@ -30,12 +39,3 @@ $ source remote-jackal.sh
 $ rosrun obj_track track.launch
 ```
 
-
-
-## Our approach
-- PS3 Eye Camera is used to publish a colour image. Launch Camera node from Jackal.
-- track.py runs from PC using rosrun. track.py separates desired colour object out of the image. Try to select any colour that stands out from background or unique in the room.
-- We selected Pink colour circle shape printed on paper. Image recognizes properly with good lighting on the paper. If lights are on ceiling, it is preferred to elevate paper printed surface a little towards ceiling which makes light fall on paper.
-- As object we move the object, x position and depth values are calculated as errors from initial position and jackal moves accordingly to adjust the object to centre of reference frame.
-- Launch file [usb-cam](https://github.com/suryakiran-kanna/sturdy-octo-tribble/blob/master/lab_six_ws/src/obj_track/launch/usb_cam-test.launch) - Launch in Jackal to launch camera sensors. Doesn't make image processing or jackal move.
-- Launch file [track](https://github.com/suryakiran-kanna/sturdy-octo-tribble/blob/master/lab_six_ws/src/obj_track/launch/track.launch) - Follows pink color ball
