@@ -10,6 +10,28 @@
 - Your controller must include a hysteresis/thresholding element ensuring that visual feedback results in smooth movement/tracking of the object.
 - Upon pressing the "circle" button on the PS3 controller the should begin tracking your object. Tracking should stop when the "X" button is pressed.
 
+## Development steps
+
+Connect to jackal-3 through ssh and launch usb cam node
+```
+$ ssh rsestudent@jackal4  (password:rsestudent)
+$ cd sturdy-octo-tribble/lab_six_ws
+$ catkin_make
+$ source devel/setup.bash
+$ roslaunch obj_track usb-cam_test.launch
+``` 
+
+After cloning this repository into local workspace, follow these steps
+```
+$ cd lab_six_ws
+$ catkin_make
+$ source devel/setup.bash
+$ source remote-jackal.sh
+$ rosrun obj_track track.launch
+```
+
+
+
 ## Our approach
 - PS3 Eye Camera is used to publish a colour image. Launch Camera node from Jackal.
 - track.py runs from PC using rosrun. track.py separates desired colour object out of the image. Try to select any colour that stands out from background or unique in the room.
