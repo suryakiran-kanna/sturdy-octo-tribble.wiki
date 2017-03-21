@@ -14,4 +14,5 @@
 - PS3 Eye Camera is used to publish a colour image. Launch Camera node from Jackal.
 - track.py runs from PC using rosrun. track.py separates desired colour object out of the image. Try to select any colour that stands out from background or unique in the room.
 - We selected Pink colour circle shape printed on paper. Image recognizes properly with good lighting on the paper. If lights are on ceiling, it is preferred to elevate paper printed surface a little towards ceiling which makes light fall on paper.
-- As object moves, 
+- As object we move the object, x position and depth values are calculated as errors from initial position and jackal moves accordingly to adjust the object to centre of reference frame.
+- Launch file 
